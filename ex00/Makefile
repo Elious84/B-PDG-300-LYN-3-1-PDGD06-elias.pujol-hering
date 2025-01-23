@@ -7,7 +7,7 @@
 
 CFILES = Z.cpp
 
-NAME = z
+NAME = Z
 
 $(NAME):
 	g++ -o $(NAME) $(CFILES) -g3
