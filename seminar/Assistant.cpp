@@ -14,20 +14,20 @@
 
 Assistant::Assistant(const int id) : _id(id), working{false}
 {
-    std::cout << "Assistant [" << id
-              << "] : `morning everyone * sip coffee *\n";
+    std::cout << "Assistant " << id
+              << ": `morning everyone * sip coffee *\n";
 }
 
 Assistant::~Assistant()
 {
-    std::cout << "Assistant [" << this->_id
-              << "]: see you tomorrow at 9.00 * sip coffee *\n";
+    std::cout << "Assistant " << this->_id
+              << ": see you tomorrow at 9.00 * sip coffee *\n";
 }
 
 void Assistant::giveDrink(Student *student, const std::string drink)
 {
     if (student) {
-        std::cout << "Assistant [" << this->_id << "]: drink this, "
+        std::cout << "Assistant " << this->_id << " : drink this, "
                   << student->getName() << " * sip coffee *\n";
     }
 }
@@ -48,8 +48,8 @@ std::string Assistant::readDrink(std::string studentName)
         return "";
     }
 
-    std::cout << "Assistant [" << this->_id << "]: " << studentName
-              << " needs a [" << drink << "] * sip coffee *\n";
+    std::cout << "Assistant " << this->_id << ": " << studentName
+              << " needs a " << drink << " * sip coffee *\n";
     return drink;
 }
 
@@ -62,7 +62,7 @@ void Assistant::helpStudent(Student *student)
     if (!drink.empty()) {
         giveDrink(student, drink);
     } else {
-        std::cout << "Assistant [" << this->_id << "]: " << student->getName()
+        std::cout << "Assistant " << this->_id << ": " << student->getName()
                   << " seems fine * sip coffee *\n";
     }
 }
@@ -70,12 +70,12 @@ void Assistant::helpStudent(Student *student)
 void Assistant::timeCheck()
 {
     if (working) {
-        std::cout << "Assistant [" << this->_id
-                  << "]: Enough teaching for today * sip coffee *\n";
+        std::cout << "Assistant " << this->_id
+                  << ": Enough teaching for today * sip coffee *\n";
         working = false;
     } else {
-        std::cout << "Assistant [" << this->_id
-                  << "]: Time to teach some serious business * sip coffee *\n";
+        std::cout << "Assistant " << this->_id
+                  << ": Time to teach some serious business * sip coffee *\n";
         working = true;
     }
 }
