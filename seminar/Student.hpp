@@ -5,6 +5,8 @@
 ** Student
 */
 
+#pragma once
+
 #include <string>
 
 class Student {
@@ -13,7 +15,7 @@ class Student {
         int _energy;
         void drink(std::string);
         bool learn(std::string);
+        std::string getName();
         Student(std::string);
         ~Student();
-
 };

@@ -31,18 +31,23 @@ bool Student::learn(const std::string text)
         while ((pos = modifiedText.find("C++")) != std::string::npos) {
             modifiedText.replace(pos, 3, "shit");
         }
-        std::cout << "Energysalut [" << _energy << "]" << std::endl;
         std::cout << "Student [" << _name << "]: " << modifiedText
                   << std::endl;
+        if (_energy - 42 > 0) {
+            _energy = _energy - 42;
+        }
         return false;
     } else {
         if (_energy - 42 > 0) {
             _energy = _energy - 42;
         }
         std::cout << "Student [" << _name << "]: " << text << std::endl;
-        std::cout << "Energy [" << _energy << "]" << std::endl;
         return true;
     }
+}
+
+std::string Student::getName() {
+    return _name;
 }
 
 void Student::drink(const std::string drinkName)
@@ -67,3 +72,4 @@ void Student::drink(const std::string drinkName)
         }
     }
 }
+
