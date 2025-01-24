@@ -23,9 +23,11 @@ Student::~Student()
               << std::endl;
 }
 
-void maneg_energy_n(int _energy) {
-    if (_energy < 0) {
-        _energy = 0;
+void manageEnergy(int &energy) {
+    if (energy > 100) {
+        energy = 100;
+    } else if (energy < 0) {
+        energy = 0;
     }
 }
 
@@ -37,29 +39,21 @@ bool Student::learn(const std::string text)
         while ((pos = modifiedText.find("C++")) != std::string::npos) {
             modifiedText.replace(pos, 3, "shit");
         }
-        std::cout << "Student " << _name << ": " << modifiedText
-                  << std::endl;
-        _energy = _energy - 42;
-        maneg_energy_n(_energy);
+        std::cout << "Student " << _name << ": " << modifiedText << std::endl;
         return false;
     } else {
-            _energy = _energy - 42;
-            maneg_energy_n(_energy);
+        _energy -= 42;
+        manageEnergy(_energy);
         std::cout << "Student " << _name << ": " << text << std::endl;
         return true;
     }
 }
-
 std::string Student::getName() {
     return _name;
 }
 
 
-void maneg_energy(int _energy) {
-    if (_energy > 100) {
-        _energy = 100;
-    }
-}
+
 
 void Student::drink(const std::string drinkName)
 {
@@ -67,17 +61,17 @@ void Student::drink(const std::string drinkName)
         std::cout << "Student " << _name << ": Red Bull gives you wings!"
                   << std::endl;
         _energy = _energy + 32;
-        maneg_energy(_energy);
+        manageEnergy(_energy);
     } else if (drinkName == "Monster") {
         std::cout << "Student " << _name << ": Unleash The Beast!"
                   << std::endl;
         _energy = _energy + 64;
-        maneg_energy(_energy);
+        manageEnergy(_energy);
     } else {
         std::cout << "Student " << _name << ": ah, yes... enslaved moisture."
                   << std::endl;
         _energy = _energy + 1;
-        maneg_energy(_energy);
+        manageEnergy(_energy);
     }
 }
 
