@@ -27,7 +27,7 @@ Assistant::~Assistant()
 void Assistant::giveDrink(Student *student, const std::string drink)
 {
     if (student) {
-        std::cout << "Assistant " << this->_id << " : drink this, "
+        std::cout << "Assistant " << this->_id << ": drink this, "
                   << student->getName() << " *sip coffee*\n";
     }
 }
